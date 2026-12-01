@@ -1,0 +1,214 @@
+{
+  "site": {
+    "title": "Ermi Shayne P. Cagadas | BSIT Student Portfolio",
+    "description": "Personal portfolio of Ermi Shayne P. Cagadas, a Bachelor of Science in Information Technology student.",
+    "brand": "ESC"
+  },
+  "navigation": [
+    {
+      "id": "home",
+      "label": "Home"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "skills",
+      "label": "Skills"
+    },
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
+  "personalInfo": {
+    "fullName": "ERMI SHAYNE P. CAGADAS",
+    "role": "STUDENT",
+    "degree": "Bachelor of Science in Information Technology",
+    "tagline": "Driven by Curiosity, Powered by Technology.",
+    "profileImage": "images/profile.jpg",
+    "profileImageAlt": "Portrait of Ermi Shayne P. Cagadas wearing a navy blazer and cream blouse",
+    "ctaPrimary": {
+      "label": "View My Projects",
+      "target": "projects"
+    },
+    "ctaSecondary": {
+      "label": "Get in Touch",
+      "target": "contact"
+    }
+  },
+  "about": {
+    "heading": "About Me",
+    "paragraphs": [
+      "I am Ermi Shayne P. Cagadas, a Bachelor of Science in Information Technology student passionate about exploring how technology can solve real-world problems. I enjoy learning about web development, system development, networking, and emerging technologies.",
+      "As an aspiring IT professional, I am continuously developing my technical skills through academic activities, personal projects, and collaborative experiences. I enjoy transforming ideas into functional and user-friendly digital solutions while paying attention to both design and functionality.",
+      "Beyond technology, I value continuous learning, creativity, teamwork, and personal growth. My goal is to become a skilled IT professional who can create practical, innovative, and meaningful solutions that make a positive impact on people's lives."
+    ],
+    "interestsHeading": "Interests",
+    "interests": [
+      "Web and application development",
+      "UI/UX design and digital creativity",
+      "Networking and information technology",
+      "Exploring emerging technologies",
+      "Problem-solving and continuous learning"
+    ],
+    "goalHeading": "Personal Goal",
+    "goal": "To continuously grow as an IT professional and develop technology-driven solutions that are useful, accessible, and meaningful."
+  },
+  "skills": {
+    "heading": "Skills",
+    "intro": "The tools and technologies I use in my coursework and personal projects.",
+    "disclaimer": "These are the technologies and tools I have explored and worked with throughout my learning journey. As an IT student, I am continuously practicing, improving my understanding, and expanding my technical skills.",
+    "categories": [
+      {
+        "name": "Web Development",
+        "description": "Building responsive and functional websites and interfaces.",
+        "items": [
+          "HTML5",
+          "CSS3 / Tailwind CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "name": "Programming & Database Management",
+        "description": "Developing system functionality and managing data.",
+        "items": [
+          "Python",
+          "PHP / Node.js",
+          "MySQL"
+        ]
+      },
+      {
+        "name": "Tools & Technologies",
+        "description": "Tools used for development, collaboration, and design.",
+        "items": [
+          "Visual Studio Code",
+          "Git & GitHub",
+          "Figma"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "heading": "Projects",
+    "intro": "Academic and personal projects I have built while learning.",
+    "filterAllLabel": "All",
+    "items": [
+      {
+        "title": "Gender-Reveal RSVP Website",
+        "category": "Web Development",
+        "description": "An interactive event website designed for a gender-reveal celebration. It provides guests with event information and an RSVP experience through a visually engaging and personalized interface.",
+        "image": "images/project1.jpg",
+        "imageAlt": "Screens of the Gender-Reveal RSVP website: invitation envelope, event details, thank-you message and RSVP form in pink and blue",
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "link": "https://christine-and-charles-gender-reveal.vercel.app/",
+        "linkLabel": "View Live Website"
+      },
+      {
+        "title": "Lost and Found Management System",
+        "category": "Full-Stack Development",
+        "description": "A web-based system that helps users report lost and found belongings, browse reported items, and manage item claims. It aims to make the process of recovering misplaced belongings more organized and accessible.",
+        "image": "images/project2.jpg",
+        "imageAlt": "Screens of the Lost and Found System: sign-in form, dashboard with recent items, found item report form and item details page",
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Node.js",
+          "Express.js",
+          "MySQL",
+          "Cloudinary"
+        ],
+        "link": "https://github.com/chin-cyber06/Lost-and-Found-System",
+        "linkLabel": "View GitHub Repository"
+      },
+      {
+        "title": "Kita-Kita Motion Tracker",
+        "category": "Computer Vision",
+        "description": "A motion-tracking and security camera project that uses computer vision to detect and track movement within a monitored environment. It demonstrates how image processing can be applied to basic smart monitoring and security applications.",
+        "image": "images/project3.jpg",
+        "imageAlt": "Kita-Kita Motion Tracker screens showing face detection boxes, tracked movement paths, an intruder alert and a motion mask",
+        "technologies": [
+          "Python",
+          "OpenCV",
+          "NumPy"
+        ],
+        "link": "https://github.com/chin-cyber06/kita-kita-motion-security-camera",
+        "linkLabel": "View GitHub Repository"
+      },
+      {
+        "title": "PALDO – Digital Banking System",
+        "category": "Frontend Development",
+        "description": "A digital banking interface designed to provide users with an accessible and convenient banking experience. It features a dashboard, account management, transaction history, money transfers, bills, savings, and other essential banking interface features.",
+        "image": "images/project4.jpg",
+        "imageAlt": "PALDO digital banking app on phone screens: red splash screen, dashboard with balance, transaction history and send money flow",
+        "technologies": [
+          "Nuxt.js",
+          "Vue.js",
+          "Tailwind CSS",
+          "Pinia",
+          "JavaScript"
+        ],
+        "link": "https://github.com/chin-cyber06/PALDO-digital-banking-system",
+        "linkLabel": "View GitHub Repository"
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education",
+    "items": [
+      {
+        "institution": "Caraga State University",
+        "college": "College of Computing and Information Sciences",
+        "program": "Bachelor of Science in Information Technology (BSIT)",
+        "period": "Third Year · Undergraduate",
+        "status": "Currently Studying",
+        "description": "Currently pursuing a degree in Information Technology, developing foundational and practical knowledge in programming, database management, web technologies, networking, and information systems.",
+        "link": "https://www.carsu.edu.ph/",
+        "linkLabel": "Visit university website"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's Connect!",
+    "intro": "Have a project idea, collaboration opportunity, or simply want to connect? I'd be happy to hear from you! Feel free to reach out through any of my platforms."
+  },
+  "socialLinks": [
+    {
+      "name": "Email",
+      "icon": "email",
+      "value": "cermishayne@gmail.com",
+      "url": "mailto:cermishayne@gmail.com"
+    },
+    {
+      "name": "Facebook",
+      "icon": "facebook",
+      "value": "ermi.cagadas",
+      "url": "https://www.facebook.com/ermi.cagadas"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "value": "chin-cyber06",
+      "url": "https://github.com/chin-cyber06"
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 ERMI SHAYNE P. CAGADAS. All Rights Reserved.",
+    "tagline": "Designed and developed with creativity and passion.",
+    "backToTopLabel": "Back to top"
+  }
+}
