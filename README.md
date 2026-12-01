@@ -2,11 +2,11 @@
 
 **IT 110 – Final Project**
 
-**Author:** Ermi Shayne P. Cagadas (BSIT, Caraga State University)
+**Author:** ERMI SHAYNE P. CAGADAS (BSIT, Caraga State University)
 
-**GitHub repository:** `https://github.com/<your-username>/<your-repository>` *(update after creating the repo)*
+**GitHub repository:** `https://github.com/chin-cyber06/Cagadas-ErmiShayne-portfolio.git`
 
-**Live site (GitHub Pages):** `https://<your-username>.github.io/<your-repository>/` *(update after deploying)*
+**Live site (GitHub Pages):** `https://chin-cyber06.github.io/Cagadas-ErmiShayne-portfolio/`
 
 ## Description
 
@@ -34,7 +34,7 @@ HTML5 · CSS3 (Flexbox, Grid, custom properties, media queries) · Vanilla JavaS
 ## Folder structure
 
 ```
-Cagadas_Ermi_Section/
+Cagadas_ErmiShayne_CSFV1/
 ├── index.html
 ├── README.md
 ├── data/portfolio.json
@@ -47,63 +47,3 @@ Cagadas_Ermi_Section/
     ├── project3.jpg  (Kita-Kita Motion Tracker)
     └── project4.jpg  (PALDO – Digital Banking System)
 ```
-
-Rename the folder to `Lastname_Firstname_Section` with your real section (for example `Cagadas_Ermi_BSIT3A`) before submitting.
-
-## Run locally
-
-Browsers block `fetch()` on `file://` pages, so use a small local server:
-
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>. (VS Code "Live Server" also works.)
-
-## Editing the content
-
-Everything lives in `data/portfolio.json`.
-
-**Add a project** – append an object to `projects.items`:
-
-```json
-{
-  "title": "My New Project",
-  "category": "Web Development",
-  "description": "What it does.",
-  "image": "images/project5.jpg",
-  "imageAlt": "Describe the screenshot",
-  "technologies": ["HTML", "CSS"],
-  "link": "https://github.com/your-username/your-repo",
-  "linkLabel": "View GitHub Repository"
-}
-```
-
-Required: `title`, `description`, `image`, `technologies`, `link`. Optional: `category`, `imageAlt`, `linkLabel`. Other sections work the same way: add a skill to a category's `items`, a new object to `skills.categories`, `education.items` or `socialLinks` (`icon` can be `email`, `facebook`, `github`, `linkedin`).
-
-**Replace images** – overwrite the files in `images/` (or change the `image` / `profileImage` paths in the JSON). Use relative paths only.
-
-**Update contact placeholders** – in `socialLinks`, replace the Email address and the Facebook `value` / `url` with your real ones.
-
-## Deploy to GitHub Pages
-
-1. Create a public repository and push these files so that `index.html` is in the repository root.
-2. Repository **Settings → Pages → Build and deployment → Deploy from a branch**.
-3. Choose branch `main`, folder `/(root)`, then save.
-4. Open `https://<username>.github.io/<repository>/` and check the console, images and links.
-
-## Screenshots
-
-Add screenshots captured from the deployed site:
-
-- Desktop view: `screenshots/desktop.png`
-- Mobile view: `screenshots/mobile.png`
-
-```
-![Desktop view](screenshots/desktop.png)
-![Mobile view](screenshots/mobile.png)
-```
-
-## Acknowledgements
-
-Profile photo and project screenshots are the author's own. Design and code were written for this project; no template was copied.
