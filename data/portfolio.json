@@ -2,7 +2,7 @@
   "site": {
     "title": "Ermi Shayne P. Cagadas | BSIT Student Portfolio",
     "description": "Personal portfolio of Ermi Shayne P. Cagadas, a Bachelor of Science in Information Technology student.",
-    "brand": "ESC"
+    "brand": "erME"
   },
   "navigation": [
     {
@@ -49,7 +49,7 @@
   "about": {
     "heading": "About Me",
     "paragraphs": [
-      "I am Ermi Shayne P. Cagadas, a Bachelor of Science in Information Technology student passionate about exploring how technology can solve real-world problems. I enjoy learning about web development, system development, networking, and emerging technologies.",
+      "I am ERMI SHAYNE P. CAGADAS, a Bachelor of Science in Information Technology student passionate about exploring how technology can solve real-world problems. I enjoy learning about web development, system development, networking, and emerging technologies.",
       "As an aspiring IT professional, I am continuously developing my technical skills through academic activities, personal projects, and collaborative experiences. I enjoy transforming ideas into functional and user-friendly digital solutions while paying attention to both design and functionality.",
       "Beyond technology, I value continuous learning, creativity, teamwork, and personal growth. My goal is to become a skilled IT professional who can create practical, innovative, and meaningful solutions that make a positive impact on people's lives."
     ],
@@ -115,7 +115,13 @@
           "JavaScript"
         ],
         "link": "https://christine-and-charles-gender-reveal.vercel.app/",
-        "linkLabel": "View Live Website"
+        "linkLabel": "View Live Website",
+        "extraLinks": [
+          {
+            "label": "View GitHub Repository",
+            "url": "https://github.com/chin-cyber06/gender-reveal"
+          }
+        ]
       },
       {
         "title": "Lost and Found Management System",
@@ -163,9 +169,65 @@
           "JavaScript"
         ],
         "link": "https://github.com/chin-cyber06/PALDO-digital-banking-system",
-        "linkLabel": "View GitHub Repository"
+        "linkLabel": "View GitHub Repository",
+        "extraLinks": [
+          {
+            "label": "View Figma Prototype",
+            "url": "https://www.figma.com/make/yd54YFSNEmGHIlcboow7FG/PALDO-Digital-Banking-FINAL-prototype?t=ZHm23ssI75FnsKNY-20&fullscreen=1"
+          }
+        ]
+      },
+      {
+        "title": "EconoTrack",
+        "category": "Frontend Development",
+        "description": "A group project: the interface design for EconoTrack, a Business Permit & Local Business Registration Recording and Reporting System for LGU Butuan City. The Figma prototype covers the sign-in page and screens for business records, permit renewals, record search, reports, user management, backup, settings, and help and support.",
+        "image": "images/project5.jpg",
+        "imageAlt": "EconoTrack sign-in screen over the Butuan City hall building, surrounded by thumbnails of the other system screens",
+        "technologies": [
+          "Figma",
+          "Git & GitHub"
+        ],
+        "link": "https://www.figma.com/proto/IpoBqZKlKTUCUFbmWaW8ja/ECONOTRACK?node-id=0-1&t=41mcmUcwmCooqpGN-1",
+        "linkLabel": "View Figma Prototype",
+        "extraLinks": [
+          {
+            "label": "View GitHub Repository",
+            "url": "https://github.com/chin-cyber06/EconoTrack"
+          }
+        ]
+      },
+      {
+        "title": "Ctrl + Mind",
+        "category": "Graphic Design",
+        "description": "An infographic on how technology dependence affects mental health. It explains the issue, its local and global impacts, the role of a global citizen, and the MIND recommendations for healthier digital habits.",
+        "image": "images/project6.jpg",
+        "imageAlt": "Preview of the Ctrl + Mind infographic showing the title, data presentation panel and the role of a global citizen",
+        "technologies": [
+          "Infographic",
+          "Graphic Design"
+        ],
+        "link": "images/project6-full.jpg",
+        "linkLabel": "View Full Infographic",
+        "fullImage": "images/project6-full.jpg",
+        "fullImageAlt": "Full Ctrl + Mind infographic: how technology dependence affects mental health, with data, local and global impacts, the role of a global citizen, and the MIND recommendations"
+      },
+      {
+        "title": "CyberGuard",
+        "category": "Graphic Design",
+        "description": "An infographic on contemporary ICT issues: cyberbullying, copyright infringement, green technologies, and internet addiction. It presents their causes and effects, along with practical prevention tips.",
+        "image": "images/project7.jpg",
+        "imageAlt": "Preview of the CyberGuard infographic showing the title, ICT issue definitions and statistics",
+        "technologies": [
+          "Infographic",
+          "Graphic Design"
+        ],
+        "link": "images/project7-full.jpg",
+        "linkLabel": "View Full Infographic",
+        "fullImage": "images/project7-full.jpg",
+        "fullImageAlt": "Full CyberGuard infographic: contemporary ICT issues with definitions, statistics, causes, effects and four prevention tips"
       }
-    ]
+    ],
+    "closeLabel": "Close"
   },
   "education": {
     "heading": "Education",
@@ -207,7 +269,7 @@
     }
   ],
   "footer": {
-    "copyright": "© 2026 ERMI SHAYNE P. CAGADAS. All Rights Reserved.",
+    "copyright": "© 2026 erME. All Rights Reserved.",
     "tagline": "Designed and developed with creativity and passion.",
     "backToTopLabel": "Back to top"
   }

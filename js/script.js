@@ -1,9 +1,9 @@
 "use strict";
 
-const DATA_URL = "data/portfolio.json"; 
+const DATA_URL = "data/portfolio.json"; // relative path: works under a GitHub Pages sub-path
 const THEME_KEY = "portfolio-theme";
 
-
+/* ---------- Small DOM helpers ---------- */
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -44,6 +44,7 @@ const ICONS = {
   github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>'
 };
 
@@ -183,8 +184,67 @@ function renderSkills(data) {
   );
 }
 
+/* ---------- Project cards + full-size image viewer ---------- */
+
+let viewerCloseLabel = "Close";
+
+/** Lazily build one shared <dialog> used to show a project's full image (e.g. an infographic). */
+function getViewer() {
+  let dialog = document.getElementById("viewer");
+  if (dialog) return dialog;
+
+  const closeBtn = el("button", { class: "icon-btn", type: "button", "aria-label": viewerCloseLabel });
+  closeBtn.innerHTML =
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  const openLink = el("a", {
+    id: "viewer-open",
+    class: "text-link",
+    href: "#",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  });
+
+  dialog = el(
+    "dialog",
+    { id: "viewer", class: "viewer", "aria-labelledby": "viewer-title" },
+    el(
+      "div",
+      { class: "viewer-bar" },
+      el("h3", { id: "viewer-title" }),
+      el("div", { class: "viewer-tools" }, openLink, closeBtn)
+    ),
+    el("div", { class: "viewer-body" }, el("img", { id: "viewer-img", alt: "" }))
+  );
+
+  closeBtn.addEventListener("click", () => dialog.close());
+  // Clicking the dark backdrop (the dialog element itself) closes it.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => document.documentElement.classList.remove("no-scroll"));
+
+  document.body.append(dialog);
+  return dialog;
+}
+
+function openViewer(project) {
+  const dialog = getViewer();
+  $("#viewer-title", dialog).textContent = project.title;
+  const img = $("#viewer-img", dialog);
+  img.src = project.fullImage;
+  img.alt = project.fullImageAlt || `${project.title} (full image)`;
+  const open = $("#viewer-open", dialog);
+  open.href = project.fullImage;
+  open.replaceChildren(el("span", { text: "Open in new tab" }), icon("external", 15));
+  document.documentElement.classList.add("no-scroll");
+  dialog.showModal();
+}
+
 function createProjectCard(project) {
+  const hasFull = Boolean(project.fullImage);
   const figure = el("figure", { class: "card-media" });
+
   if (project.image) {
     const img = el("img", {
       src: project.image,
@@ -194,30 +254,72 @@ function createProjectCard(project) {
       loading: "lazy",
       decoding: "async"
     });
+
+    let mediaNode = img;
+    if (hasFull) {
+      // The preview image itself is a button that opens the full-size image.
+      mediaNode = el(
+        "button",
+        { class: "media-btn", type: "button", "aria-label": `${project.fullImageLabel || "View full image"}: ${project.title}` },
+        img,
+        el("span", { class: "zoom-hint", "aria-hidden": "true" }, icon("expand", 18))
+      );
+      mediaNode.addEventListener("click", () => openViewer(project));
+    }
+
     // Graceful fallback if an image path is wrong or the file is missing.
     img.addEventListener("error", () => {
-      img.remove();
+      mediaNode.remove();
       figure.classList.add("is-missing");
       figure.append(el("span", { text: "Image unavailable" }));
     });
-    figure.append(img);
+    figure.append(mediaNode);
   } else {
     figure.classList.add("is-missing");
     figure.append(el("span", { text: "No image" }));
   }
 
+  // Buttons: full-image viewer (if any), the main link, then any extra links.
+  const actions = [];
+  if (hasFull) {
+    const viewBtn = el(
+      "button",
+      { class: "btn btn-outline btn-sm", type: "button" },
+      el("span", { text: project.linkLabel || "View Full Image" }),
+      icon("expand", 16)
+    );
+    viewBtn.addEventListener("click", () => openViewer(project));
+    actions.push(viewBtn);
+  }
+  if (project.link && !(hasFull && project.link === project.fullImage)) {
+    actions.push(
+      link(project.link, { class: "btn btn-outline btn-sm" }, el("span", { text: project.linkLabel || "View Project" }), icon("external", 16))
+    );
+  }
+  (project.extraLinks || []).forEach((extra) => {
+    if (!extra || !extra.url) return;
+    actions.push(
+      link(extra.url, { class: "btn btn-outline btn-sm" }, el("span", { text: extra.label || "Open link" }), icon("external", 16))
+    );
+  });
+
   const body = el(
     "div",
     { class: "card-body" },
-    project.category ? el("p", { class: "tag", text: project.category }) : null,
+    project.category || project.badge
+      ? el(
+          "div",
+          { class: "card-meta" },
+          project.category ? el("p", { class: "tag", text: project.category }) : null,
+          project.badge ? el("p", { class: "badge", text: project.badge }) : null
+        )
+      : null,
     el("h3", { text: project.title }),
     el("p", { class: "muted", text: project.description }),
     isNonEmptyArray(project.technologies)
       ? el("ul", { class: "chips", "aria-label": "Technologies used" }, ...project.technologies.map((t) => el("li", { text: t })))
       : null,
-    project.link
-      ? link(project.link, { class: "btn btn-outline btn-sm" }, el("span", { text: project.linkLabel || "View Project" }), icon("external", 16))
-      : null
+    actions.length ? el("div", { class: "card-actions" }, ...actions) : null
   );
 
   return el("article", { class: "card project-card", "data-category": project.category || "" }, figure, body);
@@ -227,6 +329,7 @@ function renderProjects(data) {
   const projects = data.projects;
   if (!projects) return;
   const items = projects.items || [];
+  viewerCloseLabel = projects.closeLabel || viewerCloseLabel;
 
   // Filter buttons are generated from whatever categories exist in the JSON.
   const categories = [...new Set(items.map((p) => p.category).filter(Boolean))];
